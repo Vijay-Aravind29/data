@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Churn Report</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --border: #2a2e37;
+    --text: #e8e9ec;
+    --muted: #9aa0ab;
+    --accent: #6ea8fe;
+    --accent-soft: rgba(110,168,254,0.18);
+    --good: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 32px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .card h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 18px 0;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .stat {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat .num { font-size: 26px; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .bar-label { color: var(--muted); }
+  .bar-track {
+    background: #23262e;
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    background: linear-gradient(90deg, var(--accent), var(--good));
+    height: 100%;
+    border-radius: 6px;
+  }
+  .bar-value { text-align: right; color: var(--text); }
+  .ai-report {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Customer Churn Report</h1>
+  <div class="subtitle">Data Science &rarr; Machine Learning &rarr; AI-generated summary</div>
+
+  <div class="card">
+    <h2>Overview</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="num">2,000</div>
+        <div class="lbl">Customers analyzed</div>
+      </div>
+      <div class="stat">
+        <div class="num">49.3%</div>
+        <div class="lbl">Overall churn rate</div>
+      </div>
+      <div class="stat">
+        <div class="num">66.5%</div>
+        <div class="lbl">Model accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="num">0.72</div>
+        <div class="lbl">Model ROC-AUC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Churn Rate by Contract Type</h2>
+    
+    <div class="bar-row">
+      <span class="bar-label">Month-to-month</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:59.8%"></div>
+      </div>
+      <span class="bar-value">59.8%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">One year</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:43.1%"></div>
+      </div>
+      <span class="bar-value">43.1%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Two year</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:27.5%"></div>
+      </div>
+      <span class="bar-value">27.5%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Churn Rate by Internet Service</h2>
+    
+    <div class="bar-row">
+      <span class="bar-label">DSL</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:47.8%"></div>
+      </div>
+      <span class="bar-value">47.8%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Fiber optic</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:53.1%"></div>
+      </div>
+      <span class="bar-value">53.1%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">No</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:43.5%"></div>
+      </div>
+      <span class="bar-value">43.5%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Top Churn Drivers (Model Feature Importance)</h2>
+    
+    <div class="bar-row">
+      <span class="bar-label">tenure_months</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:27.1%"></div>
+      </div>
+      <span class="bar-value">27.1%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">monthly_charges</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:18.5%"></div>
+      </div>
+      <span class="bar-value">18.5%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">payment_delay_days</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:14.6%"></div>
+      </div>
+      <span class="bar-value">14.6%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">contract_type_Month-to-month</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:9.2%"></div>
+      </div>
+      <span class="bar-value">9.2%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">support_calls</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:8.9%"></div>
+      </div>
+      <span class="bar-value">8.9%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">contract_type_Two year</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:8.9%"></div>
+      </div>
+      <span class="bar-value">8.9%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>AI-Generated Business Report</h2>
+    <div class="ai-report">[AI report skipped: no GROQ_API_KEY set]<br>Set the GROQ_API_KEY environment variable and re-run to get a live AI-generated report here.</div>
+  </div>
+
+  <div class="footer">Generated by the churn-prediction pipeline · DS + ML + AI</div>
+</div>
+</body>
+</html>

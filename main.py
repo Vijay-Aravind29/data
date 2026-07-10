@@ -15,6 +15,7 @@ import pandas as pd
 from ai_insights import generate_ai_report
 from eda import print_eda_report, run_eda
 from generate_data import generate_churn_data
+from generate_report import build_html_report
 from train_model import print_model_report, train_and_evaluate
 
 
@@ -50,6 +51,12 @@ def main():
     with open("outputs/business_report.txt", "w") as f:
         f.write(report)
     print("\nSaved -> outputs/business_report.txt")
+
+    # 5. Build the HTML page version
+    html_content = build_html_report(eda_summary, model_metrics, report)
+    with open("outputs/report.html", "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print("Saved -> outputs/report.html  (open this in your browser)")
 
 
 if __name__ == "__main__":
