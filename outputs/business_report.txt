@@ -1,0 +1,2 @@
+[AI report skipped: no GROQ_API_KEY set]
+Set the GROQ_API_KEY environment variable and re-run to get a live AI-generated report here.
